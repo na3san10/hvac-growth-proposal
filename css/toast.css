@@ -1,0 +1,10 @@
+#toast{position:fixed;z-index:90;left:50%;bottom:clamp(1rem,4vh,2.4rem);transform:translate(-50%,1rem);display:flex;align-items:center;gap:1rem;max-width:min(92vw,36rem);padding:.8rem 1.1rem;border-radius:.7rem;background:var(--frost);color:var(--ink);font-weight:520;opacity:0;visibility:hidden;transition:opacity .2s,transform .3s var(--out),visibility 0s .3s;box-shadow:var(--lift-far);pointer-events:none}
+#toast:not(.on){pointer-events:none}#toast.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
+/* Messages never sit on top of buttons: above the presenter controls, and beside an open panel. */
+html.show #toast{bottom:5.6rem}
+#toast.aside{left:1.6rem;transform:translate(0,1rem);max-width:min(26rem,calc(100vw - var(--w,56rem)))}#toast.aside.on{transform:none}
+@media(max-width:1100px){#toast.aside{left:50%;bottom:auto;top:.7rem;max-width:92vw;transform:translate(-50%,-1rem)}#toast.aside.on{transform:translate(-50%,0)}}
+#toast.bad{background:#ffd9cf}
+#toast p{margin:0}
+#toast button{pointer-events:auto;border:0;background:none;color:inherit;font:inherit;font-weight:680;text-decoration:underline;text-underline-offset:.2em;padding:.2rem .3rem;cursor:pointer}
+@media print{#toast{display:none}}
