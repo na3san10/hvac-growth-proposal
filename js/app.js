@@ -14,6 +14,7 @@ const admin = {};
 import { Air } from './air/index.js';
 import { glide } from './ui/glide.js';
 import { frame, unframe } from './ui/frame.js';
+import { symbol, own, isOwn } from './ui/mark.js';
 import { ink } from './ui/colour.js';
 
 const $ = s => document.querySelector(s), root = document.documentElement, reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -38,8 +39,7 @@ function paint() {
 }
 onChange(draw);
 
-const LOGO = html`<svg viewBox="0 0 44 32" aria-hidden="true"><g fill="none" stroke-width="3" stroke-linecap="round"><path d="M2 7c12 0 12 9 21 9" stroke="#5aa5dc"/><path d="M2 16h21" stroke="currentColor"/><path d="M2 25c12 0 12-9 21-9" stroke="#d9743c"/><circle cx="33" cy="16" r="7" stroke="currentColor"/></g></svg>`;
-export const brandMark = b => html`${b.logo ? html`<img src="${b.logo}" alt="">` : LOGO}<span>${b.name || (S.mode === 'admin' ? 'Your agency' : 'Proposal')}</span>`;
+export const brandMark = b => isOwn(b) ? own : html`${b.logo ? html`<img src="${b.logo}" alt="">` : symbol}<span>${b.name || (S.mode === 'admin' ? 'Your agency' : 'Proposal')}</span>`;
 const CARET = html`<svg viewBox="0 0 12 8" style="width:.7em"><path d="m1.5 1.5 4.5 4.5 4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>`;
 let menu = null;
 function bar(c) {
